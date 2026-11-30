@@ -1,0 +1,62 @@
+---
+title: "STAT 240 Project Proposal"
+author: Rika Sambath, Oliver Stalsy, Isaac Anderson, Jiali He
+output: html_document
+date: "2026-11-11"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# **Communication Methods**
+
+**When during the week can the group meet?**
+
+-Tuesdays after discussion section (4:20pm onwards)
+
+**What platforms will the group use to communicate and share documents?**
+
+-Github: share, edit, and view documents/files
+
+-Email & Instagram: communication
+
+# **Question of Interest**
+
+Is there a significant difference in mean annual income between adults whose highest degree is a Bachelor’s compared to a high school diploma in Wisconsin? 
+
+# **Link to Dataset to be Used**
+
+https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/  
+
+**Who originally recorded the data, and what was the method they used?**
+
+-The U.S. Census Bureau collects and records data from the American Community Survey (ACS). The ACS is an ongoing survey that samples addresses throughout the year, so responses are spread across all twelve months. Respondents answer the questions themselves, so the data is self-reported.
+
+**What are the key variables in the data set and how are they related to your key questions?**
+
+-PINCP:	total personal income in the past 12 months (dollars) -> quantitative variable to the question of interest
+
+-AGEP:	age (in order to restrict sample to adults)
+
+-SCHL: 	highest education level (16 = regular HS diploma, 21 = Bachelor’s) -> qualitative variable (ordinal) to the question of interest
+
+-PWGTP:	person weight, the number of people each row represents
+
+**What does a single row of the data set represent?**
+
+-One person
+
+**If the data is a sample from some larger population, what is that population?**
+
+-Residents of Wisconsin, as sampled by the ACS in that year. 
+
+# **An Outline of a Graph Related To Your Question of Interest**
+
+**Describe what variables you will include and what type of graph you will create.**
+
+-We will create a bar chart with the two education group (SCHL =16 and 21) on the x-axis and mean personal income (PINCP) on the y-axis. We will include adults aged 18 or older(AGEP), adjust the income to 2024 dollars using ADJINC, and use the person weights(PWGTP) to calculate each mean. The graph will show the size and direction of the difference between the groups.
+
+**The type of inference method you are going to use.**
+
+-Difference of two population means: Two-sample mean inference will be the method we will use because we want to make a comparison of the mean annual income of two adults of groups in Wisconsin. The reason is that the education level is a categorical variable that has two levels such as Bachelor’s Degree and high school diploma. In addition, annual income is a quantitative variable which makes it possible to calculate the mean income.
