@@ -12,11 +12,12 @@ knitr::opts_chunk$set(echo = TRUE)
 # **Introduction & Research Question**
 
 
-Comparing income between education groups can help describe the relationship between educational attainment and personal income in Wisconsin. This project compares adults whose highest educational attainment is a regular high school diploma with adults whose highest educational attainment is a bachelor's degree. The comparison concerns an association between education and income. It does not establish that education causes a difference in income.
+Personal income helps people meet daily needs and contributes to financial security. Comparing income across education levels can help describe differences in the economic circumstances of Wisconsin adults. Using the 2024 American Community Survey (ACS), this project compares adults whose highest educational attainment is a regular high school diploma with adults whose highest educational attainment is a bachelor's degree. The comparison examines an association between education and income and does not establish that education causes a difference in income.
 
-**Question of interest:** Is there a significant difference in mean annual income between adults whose highest degree is a Bachelor's compared to a high school diploma in Wisconsin?
+Question of interest: Is there a significant difference in mean annual income between adults whose highest degree is a bachelor's degree compared with a high school diploma in Wisconsin?
 
-The population of interest is Wisconsin residents aged 18 or older in 2024 whose highest educational attainment is one of these two categories. Annual income refers to total personal income over the past 12 months, including zero and negative amounts. The analysis compares the mean income of the bachelor's degree group with the mean income of the high school diploma group.
+The population of interest is Wisconsin residents aged 18 or older in 2024 whose highest educational attainment is one of these two categories. Annual income refers to total personal income over the past 12 months, including zero and negative amounts.
+The main finding is that adults with a bachelor's degree had higher mean annual personal income than adults with a regular high school diploma in the 2024 Wisconsin ACS sample.
 
 ## **Data Description & Cleaning**
 The data come from the U.S. Census Bureau's **2024 American Community Survey (ACS) 1-year Public Use Microdata Sample (PUMS)** for Wisconsin. The Wisconsin person file can be downloaded from the [Census Bureau's Wisconsin person CSV ZIP](https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_pwi.zip), which contains `psam_p55.csv`. The [2024 ACS 1-year PUMS release directory](https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/) provides access to the original release.
