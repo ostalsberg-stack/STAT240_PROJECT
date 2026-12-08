@@ -1,0 +1,201 @@
+---
+title: "Final_report"
+output: html_document
+date: "2026-12-05"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(tidyverse)
+library(survey)
+```
+
+
+## **Data**
+```{r message=FALSE, warning=FALSE}
+original_data <- read_csv("~/Downloads/Statprojectdata/csv_pwi/psam_p55.csv")
+
+data_1 = original_data |>
+  select(SCHL, PINCP, AGEP, PWGTP) |>
+  filter(
+    SCHL %in% c("16", "21"),
+    AGEP >= 18,
+    !is.na(PINCP)
+  ) |>
+  mutate(
+    SCHL = case_when(
+      SCHL == "16" ~ "Highschool",
+      SCHL == "21" ~ "Bachelors"
+    )
+  )
+```
+### Each Row is a survey of one person
+
+* **`SCHL`:** Level of education obtained, `16` = High school diploma, `21` = Bachelors
+* **`PINCP`:** Personal income
+* **`AGEP`:** Age
+* **`PWGTP`:** Weight assigned to help the data set better represent the overall Wisconsin population
+
+
+## **Mean Income Graph**
+```{r}
+col = data_1 |>
+  group_by(SCHL) |>
+  summarise(
+    Mean_Income = mean(PINCP)
+  )
+
+colw = data_1 |>
+  group_by(SCHL) |>
+  summarise(
+    Mean_Income = weighted.mean(PINCP, PWGTP)
+  )
+
+ggplot(col, aes(x = SCHL, y = Mean_Income)) + 
+  geom_col() + 
+  labs(
+    x = "Education",
+    y = "Mean Income",
+    title = "Unweighted"
+  ) + 
+  scale_y_continuous(
+    breaks = seq(0, 80000, by = 10000),
+    labels = scales::label_dollar()
+  )
+
+ggplot(colw, aes(x = SCHL, y = Mean_Income)) + 
+  geom_col() + 
+  labs(
+    x = "Education",
+    y = "Mean Income",
+    title = "Weighted"
+  ) + 
+  scale_y_continuous(
+    breaks = seq(0, 80000, by = 10000),
+    labels = scales::label_dollar()
+  )
+```
+## **Income Distribution Graph**
+```{r}
+ggplot(data_1, aes(PINCP)) + 
+  geom_histogram(bins = 50) + 
+  facet_wrap(~SCHL) + 
+  scale_x_continuous(
+    labels = scales::label_dollar()
+  ) + 
+  labs(
+    y = "",
+    x = "Income"
+  )
+  
+```
+
+## **Hypotheses tests**
+
+**Parameters**
+
+* **`μB`:** Population mean of annual income for adults with a bachelor's degree.
+* **`μH`:** Population mean of annual income for adults with a high school diploma.
+
+**Null Hypotheses**
+
+**`H0:μB - μH = 0`**
+
+**`HA:μB - μH != 0`**
+
+### **Welch's t-test**
+
+```{r}
+t.test(PINCP ~ SCHL, data = data_1)
+```
+### **Weighted t-test**
+
+```{r}
+w <- svydesign(ids = ~1, weights = ~PWGTP, data = data_1)
+svyttest(PINCP ~ I(SCHL == "Bachelors"), design = w)
+```
+
+## **Adults Aged 25+ Analysis**
+
+```{r}
+data_25 = data_1 |>
+  filter(
+    AGEP >= 25
+  )
+```
+
+### **Mean Income Graph**
+```{r}
+col_25 = data_25 |>
+  group_by(SCHL) |>
+  summarise(
+    Mean_Income = mean(PINCP)
+  )
+
+col_25w = data_25 |>
+  group_by(SCHL) |>
+  summarise(
+    Mean_Income = weighted.mean(PINCP, PWGTP)
+  )
+
+ggplot(col_25, aes(x = SCHL, y = Mean_Income)) + 
+  geom_col() + 
+  labs(
+    x = "Education",
+    y = "Mean Income",
+    title = "Unweighted"
+  ) + 
+  scale_y_continuous(
+    breaks = seq(0, 80000, by = 10000),
+    labels = scales::label_dollar()
+  )
+
+ggplot(col_25w, aes(x = SCHL, y = Mean_Income)) + 
+  geom_col() + 
+  labs(
+    x = "Education",
+    y = "Mean Income",
+    title = "Weighted"
+  ) + 
+  scale_y_continuous(
+    breaks = seq(0, 80000, by = 10000),
+    labels = scales::label_dollar()
+  )
+```
+
+### **Income Distribution Graph**
+```{r}
+ggplot(data_25, aes(PINCP)) + 
+  geom_histogram(bins = 50) + 
+  facet_wrap(~SCHL) + 
+  scale_x_continuous(
+    labels = scales::label_dollar()
+  ) + 
+  labs(
+    y = "",
+    x = "Income"
+  )
+  
+```
+
+### **25 Year Old+ Welch's t-test**
+
+```{r}
+t.test(PINCP ~ SCHL, data = data_25)
+```
+
+### **25 Year Old+ Weighted t-test**
+
+```{r}
+w25 <- svydesign(ids = ~1, weights = ~PWGTP, data = data_25)
+svyttest(PINCP ~ I(SCHL == "Bachelors"), design = w25)
+```
+
+
+
+## **Interpretation**
+For adults aged 18+, Bachelor degree holders earned a weighted average of $35117.97 more than adults with a high school diploma. The un-weighted Welch t-test produced a p-value far below our alpha of 0.05 and our weighted t-test also produced a p-value far below our alpha of 0.05. Our weighted t-test is more indicative of the overall Wisconsin population but we reject the null for both, and have strong evidence that adults with a bachelors degree earn more annually. Both confidence intervals produced similar results but since our weighted test is more accurate, we can conclude that we are 95% confident that the difference of mean annual incomes between bachelors degree holders and adults only with a high school diploma is between 33081.00 and 37154.95 dollars.
+
+Because of the fact that adults aged 19-25 are often still figuring their lives out and not 100% steadily working or still in school we performed the same tests only including adults aged 25+. The weighted mean annual income for adults with a bachelors degree was $34803.88 more than adults aged 25+ with only a high school diploma. The Welch t-test comparing the annual means of the two groups produced a p-value far less than 0.05 similar to the tests comparing adults aged 18+. The weighted t-test produced a p-value for below 0.05 as well. As we did with adults aged 18+, we reject the null and have strong evidence that there is a difference in mean annual incomes. Based on our weighted set as well, we are 95% confident that adults aged 25+ which a bachelors degree earn on average between $32644.32 and $36963.44 than adults aged 25+ with only a high school degree.
+
+
