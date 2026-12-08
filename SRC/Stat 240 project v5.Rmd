@@ -32,11 +32,10 @@ A single row in the person file represents one sampled person. The Wisconsin per
 | `AGEP` | Age in years. Used to restrict the analysis to adults aged 18 or older. |
 | `SCHL` | Highest educational attainment. Code `16` is a regular high school diploma and `21` is a bachelor's degree. This is the categorical grouping variable. |
 | `PINCP` | Total personal income in the past 12 months, in dollars. This is the quantitative outcome and can include zero or negative income. |
-| `ADJINC` | Income adjustment factor with six implied decimal places. The conversion to 2024 dollars is `PINCP * ADJINC / 1000000`. |
 | `PWGTP` | Person weight: the number of people in the population represented by a sampled person's record. Used for person-weighted estimates. |
 | `PWGTP1`–`PWGTP80` | Replicate person weights used to estimate uncertainty for ACS person statistics. |
 
-Variable definitions and codes are documented in the [2024 PUMS data dictionary](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2024.pdf). The [2024 PUMS user guide](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/2024ACS_PUMS_User_Guide.pdf) explains the person weights, replicate weights, and income adjustment.
+Variable definitions and codes are documented in the [2024 PUMS data dictionary](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/data_dict/PUMS_Data_Dictionary_2024.pdf). The [2024 PUMS user guide](https://www2.census.gov/programs-surveys/acs/tech_docs/pums/2024ACS_PUMS_User_Guide.pdf) explains the person weights and replicate weights.
 
 The existing cleaning code keeps records with `AGEP >= 18` and `SCHL` equal to `16` or `21`, and excludes records with missing `PINCP`. It retains zero and negative income values.
 
